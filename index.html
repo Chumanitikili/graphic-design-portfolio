@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chumani Tikili | Brand & Graphic Designer</title>
+    <meta name="description" content="Brand identity and graphic design specialist. Creating sophisticated visual systems for corporations and premium brands. Based in Cape Town.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=DM+Sans:opsz,wght@9..40;300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #faf9f7;
+            --surface: #ffffff;
+            --surface-alt: #f5f3f0;
+            --text: #1a1a1a;
+            --text-secondary: #6b6b6b;
+            --accent: #c9a55c;
+            --accent-dark: #a88545;
+            --border: #e8e4df;
+            --black: #0d0d0d;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            padding: 1.75rem 4rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: rgba(250, 249, 247, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.75rem;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            color: var(--black);
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 3rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.875rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--black);
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8rem 4rem 4rem;
+            position: relative;
+            background: var(--bg);
+        }
+
+        .hero-content {
+            text-align: center;
+            max-width: 1200px;
+        }
+
+        .hero-label {
+            font-size: 0.875rem;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 0.3em;
+            margin-bottom: 2rem;
+            font-weight: 500;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3.5rem, 10vw, 8rem);
+            font-weight: 500;
+            line-height: 1.1;
+            color: var(--black);
+            margin-bottom: 2rem;
+        }
+
+        .hero h1 em {
+            font-style: italic;
+            color: var(--accent);
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto 3rem;
+            font-weight: 300;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 1.25rem;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 1.125rem 2.5rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: var(--black);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--black);
+            border: 1px solid var(--black);
+        }
+
+        .btn-outline:hover {
+            background: var(--black);
+            color: white;
+        }
+
+        .divider {
+            height: 1px;
+            background: var(--border);
+            margin: 0;
+        }
+
+        .section {
+            padding: 8rem 4rem;
+        }
+
+        .section-header {
+            margin-bottom: 5rem;
+        }
+
+        .section-label {
+            font-size: 0.875rem;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 500;
+            color: var(--black);
+            line-height: 1.2;
+        }
+
+        .work {
+            background: var(--surface-alt);
+        }
+
+        .work-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+
+        .work-item {
+            position: relative;
+            overflow: hidden;
+            background: var(--surface);
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .work-item:nth-child(1) {
+            grid-row: span 2;
+        }
+
+        .work-image {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(135deg, #f5f3f0 0%, #e8e4df 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .work-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s ease;
+        }
+
+        .work-item:hover .work-image img {
+            transform: scale(1.08);
+        }
+
+        .work-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(13, 13, 13, 0.92);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 2.5rem;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .work-item:hover .work-overlay {
+            opacity: 1;
+        }
+
+        .work-category {
+            font-size: 0.75rem;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 0.25em;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .work-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: white;
+            margin-bottom: 0.75rem;
+            font-style: italic;
+        }
+
+        .work-client {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+        }
+
+        .work-description {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+            line-height: 1.7;
+            max-width: 400px;
+        }
+
+        .services {
+            padding: 6rem 4rem;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .service-card {
+            padding: 3rem 2rem;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            transition: all 0.4s ease;
+            text-align: center;
+        }
+
+        .service-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.06);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+
+        .service-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--black);
+            margin-bottom: 1rem;
+        }
+
+        .service-description {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.8;
+        }
+
+        .clients {
+            padding: 6rem 4rem;
+            background: var(--black);
+            color: white;
+        }
+
+        .clients-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .clients-label {
+            font-size: 0.875rem;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            margin-bottom: 1rem;
+        }
+
+        .clients-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 500;
+        }
+
+        .clients-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 3rem;
+            align-items: center;
+            justify-items: center;
+        }
+
+        .client-logo {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.35);
+            transition: color 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+        }
+
+        .client-logo:hover {
+            color: var(--accent);
+        }
+
+        .testimonials {
+            padding: 8rem 4rem;
+            background: var(--surface);
+        }
+
+        .testimonial-slider {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .testimonial {
+            text-align: center;
+        }
+
+        .testimonial-quote {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.5rem, 4vw, 2.25rem);
+            font-style: italic;
+            line-height: 1.5;
+            color: var(--black);
+            margin-bottom: 2.5rem;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .testimonial-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--surface-alt);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .testimonial-info h4 {
+            font-weight: 600;
+            color: var(--black);
+            margin-bottom: 0.25rem;
+        }
+
+        .testimonial-info p {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+
+        .contact {
+            padding: 8rem 4rem;
+            background: var(--surface-alt);
+            text-align: center;
+        }
+
+        .contact-content {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .contact-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-weight: 500;
+            color: var(--black);
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-text {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            margin-bottom: 2.5rem;
+            line-height: 1.8;
+        }
+
+        .contact-email {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--black);
+            text-decoration: none;
+            border-bottom: 2px solid var(--accent);
+            padding-bottom: 0.25rem;
+            transition: color 0.3s ease;
+        }
+
+        .contact-email:hover {
+            color: var(--accent);
+        }
+
+        .contact-socials {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .contact-social {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            transition: color 0.3s ease;
+        }
+
+        .contact-social:hover {
+            color: var(--black);
+        }
+
+        footer {
+            padding: 2.5rem 4rem;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .footer-credit {
+            font-style: italic;
+            font-family: 'Playfair Display', serif;
+        }
+
+        @media (max-width: 1200px) {
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .clients-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                padding: 1.25rem 1.5rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero, .section {
+                padding: 4rem 1.5rem;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .work-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .work-item:nth-child(1) {
+                grid-row: span 1;
+            }
+
+            .clients-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            footer {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        .fade-up {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">chumani<span>.studio</span></div>
+        <ul class="nav-links">
+            <li><a href="#work">Work</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#clients">Clients</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-label">Brand Identity & Graphic Design</div>
+            <h1>Visual identity <em>&</em> brand design</h1>
+            <p>Crafting sophisticated visual systems for corporations, startups, and premium brands that demand excellence and timeless aesthetics.</p>
+            <div class="hero-cta">
+                <a href="#work" class="btn btn-primary">View Portfolio</a>
+                <a href="#contact" class="btn btn-outline">Get In Touch</a>
+            </div>
+        </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <section class="section work" id="work">
+        <div class="section-header fade-up">
+            <div class="section-label">Selected Work</div>
+            <h2 class="section-title">Featured Projects</h2>
+        </div>
+        <div class="work-grid">
+            <a href="https://chumani.studio/projects/meridian-rebrand" class="work-item fade-up">
+                <div class="work-image">
+                    <img src="https://images.unsplash.com/photo-1600607686527-6fb886090705?w=800&h=1000&fit=crop" alt="Meridian Financial Brand Identity">
+                </div>
+                <div class="work-overlay">
+                    <div class="work-category">Brand Identity</div>
+                    <h3 class="work-title">Meridian Financial</h3>
+                    <p class="work-client">Investment Management Firm</p>
+                    <p class="work-description">Complete brand transformation for Cape Town-based investment firm. New visual identity reflecting trust, stability, and modern sophistication.</p>
+                </div>
+            </a>
+            <a href="https://chumani.studio/projects/aurelia-packaging" class="work-item fade-up">
+                <div class="work-image">
+                    <img src="https://images.unsplash.com/photo-1632515904680-2c4b7c0e5a28?w=800&h=600&fit=crop" alt="Aurelia Luxury Packaging">
+                </div>
+                <div class="work-overlay">
+                    <div class="work-category">Packaging Design</div>
+                    <h3 class="work-title">Aurelia Cosmetics</h3>
+                    <p class="work-client">Luxury Beauty Brand</p>
+                    <p class="work-description">Premium packaging system for organic skincare line. Sustainable materials with gold foil accents and minimalist typography.</p>
+                </div>
+            </a>
+            <a href="https://chumani.studio/projects/vanguard-corporate" class="work-item fade-up">
+                <div class="work-image">
+                    <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=800&h=600&fit=crop" alt="Vanguard Corporate Identity">
+                </div>
+                <div class="work-overlay">
+                    <div class="work-category">Corporate Identity</div>
+                    <h3 class="work-title">Vanguard Consulting</h3>
+                    <p class="work-client">Management Consultants</p>
+                    <p class="work-description">Comprehensive brand guidelines and corporate stationery system. Professional identity for international consulting firm.</p>
+                </div>
+            </a>
+            <a href="https://chumani.studio/projects/bathu-campaign" class="work-item fade-up">
+                <div class="work-image">
+                    <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800&h=600&fit=crop" alt="Bathu Marketing Campaign">
+                </div>
+                <div class="work-overlay">
+                    <div class="work-category">Marketing Campaign</div>
+                    <h3 class="work-title">Bathu Sneakers</h3>
+                    <p class="work-client">South African Footwear</p>
+                    <p class="work-description">Multi-channel marketing campaign for new product launch. Print, digital, and OOH assets driving brand awareness.</p>
+                </div>
+            </a>
+            <a href="https://chumani.studio/projects/robben-island-publication" class="work-item fade-up">
+                <div class="work-image">
+                    <img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=800&h=600&fit=crop" alt="Robben Island Publication Design">
+                </div>
+                <div class="work-overlay">
+                    <div class="work-category">Editorial Design</div>
+                    <h3 class="work-title">Robben Island Museum</h3>
+                    <p class="work-client">Cultural Heritage</p>
+                    <p class="work-description">Commemorative publication design celebrating South African heritage. Typography-driven layout with archival photography.</p>
+                </div>
+            </a>
+            <a href="https://chumani.studio/projects/vox-telecom-rebrand" class="work-item fade-up">
+                <div class="work-image">
+                    <img src="https://images.unsplash.com/photo-1557804506-669a67965ba0?w=800&h=600&fit=crop" alt="Vox Telecom Brand Guidelines">
+                </div>
+                <div class="work-overlay">
+                    <div class="work-category">Brand Guidelines</div>
+                    <h3 class="work-title">Vox Telecom</h3>
+                    <p class="work-client">Telecommunications</p>
+                    <p class="work-description">Updated brand guidelines and visual identity system. Modernizing telecom brand for digital-first customer experience.</p>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <section class="section services" id="services">
+        <div class="section-header fade-up">
+            <div class="section-label">What I Do</div>
+            <h2 class="section-title">Design Services</h2>
+        </div>
+        <div class="services-grid">
+            <div class="service-card fade-up">
+                <span class="service-icon">🎨</span>
+                <h3 class="service-title">Brand Identity</h3>
+                <p class="service-description">Complete visual identity systems including logo design, color palettes, typography, and brand guidelines that stand the test of time.</p>
+            </div>
+            <div class="service-card fade-up">
+                <span class="service-icon">📦</span>
+                <h3 class="service-title">Packaging Design</h3>
+                <p class="service-description">Premium packaging solutions that elevate products on shelf. Sustainable materials, structural design, and print production oversight.</p>
+            </div>
+            <div class="service-card fade-up">
+                <span class="service-icon">📄</span>
+                <h3 class="service-title">Print Design</h3>
+                <p class="service-description">Marketing collateral, annual reports, brochures, and corporate publications. Print-ready files with production expertise.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="clients" id="clients">
+        <div class="clients-header fade-up">
+            <div class="clients-label">Trusted By</div>
+            <h2 class="clients-title">Select Clients</h2>
+        </div>
+        <div class="clients-grid">
+            <div class="client-logo fade-up">Meridian</div>
+            <div class="client-logo fade-up">Aurelia</div>
+            <div class="client-logo fade-up">Vanguard</div>
+            <div class="client-logo fade-up">Bathu</div>
+            <div class="client-logo fade-up">Vox</div>
+            <div class="client-logo fade-up">HPE</div>
+        </div>
+    </section>
+
+    <section class="section testimonials">
+        <div class="testimonial-slider fade-up">
+            <div class="testimonial">
+                <p class="testimonial-quote">"Chumani transformed our brand identity completely. The attention to detail and strategic thinking elevated our entire market presence. A true professional."</p>
+                <div class="testimonial-author">
+                    <div class="testimonial-avatar">👤</div>
+                    <div class="testimonial-info">
+                        <h4>Marcus Chen</h4>
+                        <p>CEO, Meridian Financial</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact" id="contact">
+        <div class="contact-content fade-up">
+            <div class="section-label">Let's Create Together</div>
+            <h2 class="contact-title">Ready to elevate your brand?</h2>
+            <p class="contact-text">I work with a select number of clients each year to ensure the highest quality of work. Let's discuss your project and how I can help.</p>
+            <a href="mailto:ctikili@gmail.com" class="contact-email">ctikili@gmail.com</a>
+            <div class="contact-socials">
+                <a href="https://behance.net/chumanitikili" target="_blank" class="contact-social">Behance</a>
+                <a href="https://dribbble.com/chumanitikili" target="_blank" class="contact-social">Dribbble</a>
+                <a href="https://linkedin.com/in/chumani-d-tikili" target="_blank" class="contact-social">LinkedIn</a>
+                <a href="https://instagram.com/chumanitikili" target="_blank" class="contact-social">Instagram</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div>© 2026 Chumani Tikili. All rights reserved.</div>
+        <div class="footer-credit">chumani.studio — Designed with precision</div>
+    </footer>
+
+    <script>
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
